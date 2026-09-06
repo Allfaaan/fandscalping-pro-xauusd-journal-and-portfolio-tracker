@@ -16,8 +16,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-    <script src="https://cdn.tailwindcss.com"></script>
-
+    <script src="[https://tailwindcss.com](https://tailwindcss.com)"></script>
     <script src='https://cdn.jsdelivr.net/npm/fullcalendar@6.1.10/index.global.min.js'></script>
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
@@ -695,95 +694,6 @@
             0% { background-position: 0 -100%; }
             100% { background-position: 0 100%; }
         }
-    /* ========================================================
-   ULTIMATE UPGRADE: CYBER-GRID, LIQUID GOLD & FROSTED GLASS
-   ======================================================== */
-
-/* 1. ANIMATED GRID LINE BACKGROUND (3D Terminal) */
-body::before {
-    content: ''; position: fixed; top: -50%; left: -50%; width: 200%; height: 200%;
-    background-image: 
-        linear-gradient(var(--glow-1) 1px, transparent 1px),
-        linear-gradient(90deg, var(--glow-1) 1px, transparent 1px);
-    background-size: 50px 50px;
-    transform: perspective(600px) rotateX(60deg) translateY(-100px) translateZ(-200px);
-    animation: gridMove 15s linear infinite; z-index: -3; pointer-events: none;
-    opacity: 0.5;
-}
-@keyframes gridMove { 
-    0% { transform: perspective(600px) rotateX(60deg) translateY(0) translateZ(-200px); } 
-    100% { transform: perspective(600px) rotateX(60deg) translateY(50px) translateZ(-200px); } 
-}
-
-/* 2. FROSTED GLASS EKSTREM (FIXED) */
-.card:not(.glow), .recap-card, .stat-card:not(.glow), .sidebar, .topbar {
-    background: rgba(255, 255, 255, 0.4) !important;
-    backdrop-filter: blur(28px) saturate(180%) !important;
-    -webkit-backdrop-filter: blur(28px) saturate(180%) !important;
-    border: 1px solid rgba(255, 255, 255, 0.3) !important;
-}
-
-[data-theme="dark"] .card:not(.glow), [data-theme="dark"] .recap-card, [data-theme="dark"] .stat-card:not(.glow), [data-theme="dark"] .sidebar, [data-theme="dark"] .topbar {
-    background: rgba(10, 10, 10, 0.35) !important;
-    border: 1px solid rgba(255, 255, 255, 0.05) !important;
-}
-
-/* Kunci paksa gradient biru buat card Current Equity biar nggak kalah */
-.stat-card.glow {
-    background: linear-gradient(135deg, #0EA5E9 0%, #38BDF8 100%) !important;
-}
-
-[data-theme="dark"] .stat-card.glow {
-    background: linear-gradient(135deg, #1E293B 0%, #0F172A 100%) !important;
-}
-
-/* 3. LIQUID GOLD PROGRESS BAR (Dream Board) */
-.progress-bar-fill {
-    background: linear-gradient(90deg, #B8860B, #FFD700, #FFF8DC, #FFD700, #B8860B) !important;
-    background-size: 300% 300% !important;
-    animation: liquidGoldFlow 3s ease-in-out infinite !important;
-    box-shadow: 0 0 15px rgba(255, 215, 0, 0.6), inset 0 0 10px rgba(255, 255, 255, 0.5) !important;
-}
-@keyframes liquidGoldFlow { 
-    0% { background-position: 0% 50%; } 
-    50% { background-position: 100% 50%; } 
-    100% { background-position: 0% 50%; } 
-}
-
-/* 4. CYBER-RIPPLE TRANSITION (Perpindahan Menu) */
-.content-tab { display: none; }
-.content-tab.active {
-    display: block;
-    animation: cyberRipple 0.6s cubic-bezier(0.25, 1, 0.5, 1) forwards;
-}
-@keyframes cyberRipple {
-    0% { opacity: 0; filter: blur(12px) hue-rotate(45deg); transform: scale(0.97) translateY(20px); }
-    100% { opacity: 1; filter: blur(0) hue-rotate(0); transform: scale(1) translateY(0); }
-}
-
-/* 5. ROLLING ODOMETER (Blur Effect pas angka ganti) */
-.odometer-rolling {
-    animation: odometerRoll 0.8s cubic-bezier(0.25, 1, 0.5, 1);
-}
-@keyframes odometerRoll {
-    0% { transform: translateY(15px); filter: blur(5px); opacity: 0; }
-    50% { filter: blur(2px); }
-    100% { transform: translateY(0); filter: blur(0); opacity: 1; }
-}
-
-/* 6. FLOATING SPARKLINES (Garis melayang) */
-.sparkline-float {
-    position: fixed; width: 200px; height: 2px;
-    background: linear-gradient(90deg, transparent, var(--accent-primary), transparent);
-    opacity: 0.6; z-index: -2; pointer-events: none;
-    animation: floatSpark 10s linear infinite;
-    box-shadow: 0 0 10px var(--accent-primary);
-}
-@keyframes floatSpark {
-    0% { transform: translateX(110vw) translateY(0) rotate(-20deg); }
-    100% { transform: translateX(-30vw) translateY(-150px) rotate(-20deg); }
-        }
-        
     </style>
     
     <div id="authScreen" style="position: fixed; inset: 0; background: var(--modal-bg); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); z-index: 10000; display: flex; justify-content: center; align-items: center; transition: opacity 0.5s ease;">
@@ -885,7 +795,7 @@ body::before {
             
             <div class="user-info" onclick="editProfile()" title="Ganti Nama & Status">
                 <span class="user-name" id="displayUserName">Nama Pengguna</span>
-                <span class="user-tier" id="displayUserTier">Klik buat isi ⁷profil</span>
+                <span class="user-tier" id="displayUserTier">Klik buat isi profil</span>
             </div>
         </div>
     </aside>
@@ -950,21 +860,6 @@ body::before {
             </div>
             
             <div class="topbar-actions">
-                       <!-- WIDGET PROFIL HP (Sama Persis Kayak PC) -->
-    <div style="display: flex; align-items: center; gap: 12px; background: var(--bg-card); border: 1px solid var(--border-color); padding: 8px 16px; border-radius: var(--radius-md); box-shadow: 0 4px 10px rgba(0,0,0,0.02); transition: 0.2s;">
-        <!-- Lingkaran Foto (Bisa di-klik buat zoom) -->
-        <div id="hpAvatarContainer" style="width: 36px; height: 36px; border-radius: 50%; background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary)); display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; color: #FFF; box-shadow: 0 4px 10px rgba(0,0,0,0.1); flex-shrink: 0; position: relative; overflow: hidden; cursor: pointer;" title="Lihat Foto Profil">
-            <span id="hpAvatarInitials">NP</span>
-            <img id="hpAvatarImg" src="" style="display: none; width: 100%; height: 100%; object-fit: cover; position: absolute; top: 0; left: 0;">
-        </div>
-        
-        <!-- Info Nama & Status (Bisa di-klik buat edit) -->
-        <div style="display: flex; flex-direction: column; gap: 2px; cursor: pointer; overflow: hidden;" onclick="editProfile()" title="Ganti Nama & Status">
-            <span id="hpUserName" style="font-size: 13px; font-weight: 700; color: var(--text-primary); white-space: nowrap; max-width: 120px; overflow: hidden; text-overflow: ellipsis;">Nama Pengguna</span>
-            <span id="hpUserTier" style="font-size: 11px; color: var(--accent-secondary); font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px;">Klik buat isi profil</span>
-        </div>
-    </div>
-
 <!-- 1. MARKET SESSION INDICATOR -->
     <div id="marketSessionWidget" class="live-clock-widget" style="font-size: 11px; padding: 6px 12px; gap: 6px; border-color: var(--accent-primary);" title="Sesi Market Aktif">
         <span id="sessionDot" class="pulse-dot" style="width: 6px; height: 6px;"></span>
@@ -1013,18 +908,7 @@ body::before {
             
             <!-- TAB 1: DASHBOARD -->
             <div id="tab-dashboard" class="content-tab active">
-               
-                <!-- WIDGET STREAK HARIAN -->
-<div class="card" style="padding: 16px 24px; margin-bottom: 24px; display: flex; justify-content: space-between; align-items: center; border: 1px solid var(--accent-primary); background: linear-gradient(90deg, rgba(14, 165, 233, 0.05) 0%, transparent 100%);">
-    <div>
-        <h3 style="font-size: 16px; font-weight: 800; color: var(--text-primary); margin-bottom: 4px;">🔥 Streak Disiplin (Senin-Jumat)</h3>
-        <p style="font-size: 12px; color: var(--text-secondary);" id="streakSubtitle">Jadilah konsisten, evaluasi tiap trade!</p>
-    </div>
-    <div style="display: flex; gap: 8px;" id="streakDaysContainer">
-        <!-- Hari akan di-generate otomatis oleh JS -->
-    </div>
-</div>
-
+                
                 <!-- SIMPLE DASHBOARD: HANYA METRIK PENTING -->
                 <div class="grid-3" style="margin-bottom: 24px;">
                     <!-- Card 1: Current Equity -->
@@ -1196,9 +1080,7 @@ body::before {
                                 <div class="custom-option" data-val="3months" onclick="selectOption(this, 'recapFilter')">3 Bulan Terakhir</div>
                                 <div class="custom-option" data-val="custom" onclick="selectOption(this, 'recapFilter')">Periode Kustom</div>
                             </div>
-<input type="hidden" id="recapFilter" value="today" onchange="applyRecapFilter()">
-
-                            
+                            <input type="hidden" id="recapFilter" value="today" onchange="applyRecapFilter()">
                         </div>
                     </div>
                     
@@ -1289,30 +1171,14 @@ body::before {
                         </table>
                     </div>
                 </div>
-            <!-- KOTAK GRAFIK KOMPARASI AKUN -->
-<div class="card" style="margin-top: 24px; border-color: var(--accent-secondary);">
-    <div class="card-header">
-        <div class="card-title">📊 Perbandingan Portofolio Multi-Akun</div>
-    </div>
-    <p style="font-size: 13px; color: var(--text-secondary); margin-bottom: 16px;">Grafik ini ngebandingin total cuan (PnL) bersih dari semua akun/tantangan lu yang ada di sistem.</p>
-    <div class="chart-container" style="height: 300px;">
-        <canvas id="portfolioCompareChart"></canvas>
-    </div>
-</div>
-</div>
+            </div>
 
             <!-- TAB 3: QUICK ENTRY -->
             <div id="tab-journal" class="content-tab">
                 <div class="card" style="margin-bottom: 32px; border-color: var(--accent-primary);">
-<div class="card-header" style="margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center;">
-    <div class="card-title" style="color: var(--accent-primary);">⚡ Quick Entry Log</div>
-    <!-- TOMBOL VOICE -->
-    <button type="button" class="btn" onclick="startVoiceEntry()" style="background: rgba(14, 165, 233, 0.1); color: var(--accent-primary); border: 1px solid var(--accent-primary); padding: 8px 16px; font-size: 12px; display: flex; align-items: center; gap: 6px;">
-        🎙️ Isi Pakai Suara
-    </button>
-</div>
-
-                    
+                    <div class="card-header" style="margin-bottom: 20px;">
+                        <div class="card-title" style="color: var(--accent-primary);">⚡ Quick Entry Log</div>
+                    </div>
                     <form id="tradeForm">
                         <div class="form-grid" style="grid-template-columns: 1fr 1fr 1fr;">
                             <div class="form-group">
@@ -1409,8 +1275,14 @@ body::before {
                     </div>
                     <div id="compResultArea" style="display: none; margin-top: 16px; max-height: 250px; overflow-y: auto; border: 1px solid var(--border-color); border-radius: 8px;">
                         <table style="width: 100%; font-size: 12px;">
-                            <thead style="position: sticky; top: 0; background: var(--bg-card);">
-                                <tr><th>Hari</th><th>Target Saldo</th><th>Wajib Profit</th></tr>
+                           <thead style="position: sticky; top: 0; background: var(--bg-card);">
+                                <tr>
+                                    <th>Hari</th>
+                                    <th>Target Saldo</th>
+                                    <th>Wajib Profit</th>
+                                    <th>Est. Lot</th>
+                                    <th>Aksi</th>
+                                </tr>
                             </thead>
                             <tbody id="compTableBody"></tbody>
                         </table>
@@ -2019,20 +1891,12 @@ body::before {
         });
     }
 
-       document.getElementById('avatarContainer').addEventListener('click', () => {
+    document.getElementById('avatarContainer').addEventListener('click', () => {
         const img = document.getElementById('avatarImg'); viewImageMedia(img.style.display !== 'none' ? img.src : null, 'profileImageInput');
     });
-
-    // 👇 INI YANG BARU KITA TAMBAHIN BUAT HP 👇
-    document.getElementById('hpAvatarContainer').addEventListener('click', () => {
-        const img = document.getElementById('hpAvatarImg'); 
-        viewImageMedia(img.style.display !== 'none' ? img.src : null, 'profileImageInput');
-    });
-
     document.getElementById('targetImgContainer').addEventListener('click', () => {
         const img = document.getElementById('targetImageDisplay'); viewImageMedia(img.style.display !== 'none' ? img.src : null, 'targetImageInput');
     });
-
 
     const Toast = Swal.mixin({ toast: true, position: 'bottom-end', showConfirmButton: false, timer: 3000, background: 'var(--bg-card)', color: 'var(--text-primary)', customClass: { popup: 'font-mono' } });
 
@@ -2097,52 +1961,30 @@ body::before {
         });
     }
 
-                function loadProfileData() {
+    function loadProfileData() {
         const savedName = localStorage.getItem('fs_user_name') || 'Nama Pengguna';
         const savedTier = localStorage.getItem('fs_user_tier') || 'Klik buat isi profil';
         const savedAvatar = localStorage.getItem('fs_user_avatar');
-        
-        document.getElementById('displayUserName').innerText = savedName; 
-        document.getElementById('displayUserTier').innerText = savedTier;
-        
-        const hpUserName = document.getElementById('hpUserName');
-        const hpUserTier = document.getElementById('hpUserTier');
-        if (hpUserName) hpUserName.innerText = savedName;
-        if (hpUserTier) hpUserTier.innerText = savedTier;
-
+        document.getElementById('displayUserName').innerText = savedName; document.getElementById('displayUserTier').innerText = savedTier;
         const words = savedName.trim().split(' ');
         const initials = words.length > 1 ? (words[0][0] + words[1][0]).toUpperCase() : words[0].substring(0,2).toUpperCase();
-        
         document.getElementById('avatarInitials').innerText = initials;
         const imgEl = document.getElementById('avatarImg'), initEl = document.getElementById('avatarInitials');
         if(savedAvatar) { imgEl.src = savedAvatar; imgEl.style.display = 'block'; initEl.style.display = 'none'; } 
         else { imgEl.style.display = 'none'; initEl.style.display = 'block'; }
-        
-        const hpInitEl = document.getElementById('hpAvatarInitials');
-        const hpImgEl = document.getElementById('hpAvatarImg');
-        if (hpInitEl && hpImgEl) {
-            hpInitEl.innerText = initials;
-            if(savedAvatar) { hpImgEl.src = savedAvatar; hpImgEl.style.display = 'block'; hpInitEl.style.display = 'none'; } 
-            else { hpImgEl.style.display = 'none'; hpInitEl.style.display = 'block'; }
-        }
     }
 
     function handleProfileImage(event) {
         const file = event.target.files[0];
         if (file) {
             const reader = new FileReader();
-            reader.onload = function(e) { 
-                localStorage.setItem('fs_user_avatar', e.target.result); 
-                loadProfileData(); 
-                Toast.fire({ icon: 'success', title: 'Foto profil ke-update!' }); 
-            };
+            reader.onload = function(e) { localStorage.setItem('fs_user_avatar', e.target.result); loadProfileData(); Toast.fire({ icon: 'success', title: 'Foto profil ke-update!' }); };
             reader.readAsDataURL(file);
         }
     }
 
     async function editProfile() {
-        const currentName = localStorage.getItem('fs_user_name') || ''; 
-        const currentTier = localStorage.getItem('fs_user_tier') || '';
+        const currentName = localStorage.getItem('fs_user_name') || ''; const currentTier = localStorage.getItem('fs_user_tier') || '';
         const { value: formValues } = await Swal.fire({
             title: 'Setup Profil',
             html: '<input id="swal-input1" class="swal2-input" placeholder="Nama Lu..." value="' + currentName + '" style="margin-bottom: 15px;">' +
@@ -2150,30 +1992,13 @@ body::before {
             focusConfirm: false, showCancelButton: true, confirmButtonText: 'Simpan', cancelButtonText: 'Batal',
             confirmButtonColor: '#0EA5E9', background: 'var(--bg-card)', color: 'var(--text-primary)', customClass: { popup: 'font-mono' },
             preConfirm: () => { return [ document.getElementById('swal-input1').value, document.getElementById('swal-input2').value ] }
-        });    
-
+        });
         if (formValues) {
-            localStorage.setItem('fs_user_name', formValues[0] || 'Nama Pengguna'); 
-            localStorage.setItem('fs_user_tier', formValues[1] || 'Trader');
-            loadProfileData(); 
-            Toast.fire({ icon: 'success', title: 'Profil diganti!' });
+            localStorage.setItem('fs_user_name', formValues[0] || 'Nama Pengguna'); localStorage.setItem('fs_user_tier', formValues[1] || 'Trader');
+            loadProfileData(); Toast.fire({ icon: 'success', title: 'Profil diganti!' });
         }
     }
 
-    document.getElementById('avatarContainer').addEventListener('click', () => {
-        const img = document.getElementById('avatarImg'); 
-        viewImageMedia(img.style.display !== 'none' ? img.src : null, 'profileImageInput');
-    });
-
-    document.getElementById('hpAvatarContainer').addEventListener('click', () => {
-        const img = document.getElementById('hpAvatarImg'); 
-        viewImageMedia(img.style.display !== 'none' ? img.src : null, 'profileImageInput');
-    });
-
-    document.getElementById('targetImgContainer').addEventListener('click', () => {
-        const img = document.getElementById('targetImageDisplay'); 
-        viewImageMedia(img.style.display !== 'none' ? img.src : null, 'targetImageInput');
-    });
     // --- FUNGSI FORMAT UANG & KONVERSI USD OTOMATIS (REAL-TIME KURS) ---
     window.isStandardUSDMode = false; // Status tombol mata
     
@@ -2712,6 +2537,11 @@ body::before {
 
         const currentBalance = cap + totalPnL; 
         animateValue(document.getElementById('currentBalanceDisplay'), cap, currentBalance, 1500, curr);
+// Otomatis sinkronisasi Modal Kalkulator Compounding dengan Equity lu saat ini
+        const compModalInput = document.getElementById('compModal');
+        if (compModalInput) {
+            compModalInput.value = currentBalance.toFixed(2);
+        }
         const diffEl = document.getElementById('equityDiff');
         
         // --- FIX GROWTH PERSENTASE (Handle Modal Awal 0) ---
@@ -3325,10 +3155,13 @@ document.addEventListener('DOMContentLoaded', () => {
         const target = parseFloat(document.getElementById('compTarget').value) / 100;
         const days = parseInt(document.getElementById('compDays').value);
         
+        // Cek dulu ini akun IDR, Cent, atau USD murni
+        const curr = activeAccountData ? activeAccountData.currency.trim() : '$';
+        const kurs = activeAccountData && activeAccountData.kurs ? activeAccountData.kurs : 16000;
+        
         let html = '';
         let current = modal;
         
-        // Simpan plan ke memori buat Flipper Tracker
         localStorage.setItem('fs_flip_modal_' + activeAccountId, modal);
         localStorage.setItem('fs_flip_target_' + activeAccountId, target);
         localStorage.setItem('fs_flip_days_' + activeAccountId, days);
@@ -3336,11 +3169,33 @@ document.addEventListener('DOMContentLoaded', () => {
         
         for(let i = 1; i <= days; i++) {
             let reqProfit = current * target;
+            
+            // 1. Convert Profit ke USD murni biar hitungan Lot XAUUSD nya bener
+            let profitUSD = reqProfit;
+            if (curr === 'Rp') {
+                profitUSD = reqProfit / kurs;
+            } else if (curr === 'USC') {
+                profitUSD = reqProfit / 100; // 100 Cent = 1 USD
+            }
+            
+            // 2. Hitung Lot (Asumsi ngambil target 20 Pips = $200 per Standard Lot)
+            let calcLot = profitUSD / 200; 
+            
+            // 3. Khusus akun Cent, volume lot di MT4/MT5 biasanya dikali 100
+            if (curr === 'USC') {
+                calcLot = calcLot * 100;
+            }
+            
+            // Batas minimal safety
+            if (calcLot < 0.01) calcLot = 0.01;
+
             current += reqProfit;
+            
             html += `<tr style="border-bottom: 1px solid var(--border-color);">
                 <td style="padding: 10px;">Hari ${i}</td>
                 <td class="font-mono text-profit" style="padding: 10px;">${current.toLocaleString('en-US', {maximumFractionDigits:2})}</td>
                 <td class="font-mono text-primary" style="padding: 10px;">+${reqProfit.toLocaleString('en-US', {maximumFractionDigits:2})}</td>
+                <td class="font-mono text-secondary" style="padding: 10px; font-weight: 800;">${calcLot.toFixed(2)} Lot</td>
                 <td style="padding: 10px;">
                     <button onclick="syncToQuickEntry(${reqProfit})" style="background: var(--accent-primary); color: #fff; border: none; padding: 4px 12px; border-radius: 4px; font-size: 10px; font-weight: 800; cursor: pointer;">
                         ⚡ SYNC
@@ -3351,44 +3206,32 @@ document.addEventListener('DOMContentLoaded', () => {
         
         document.getElementById('compTableBody').innerHTML = html;
         document.getElementById('compResultArea').style.display = 'block';
-        updateFlipperTracker(); // Panggil tracker
+        updateFlipperTracker(); 
     }
 
-    // Fungsi Jembatan: Auto Hitung Lot XAUUSD dari Target Profit (Support All Currency)
+    // Fungsi Jembatan: Auto Hitung Lot XAUUSD dari Target Profit (Asumsi SL 20 pips)
     function syncToQuickEntry(reqProfit) {
-        // 1. Cek mata uang akun yang lagi aktif
-        let curr = activeAccountData ? activeAccountData.currency.trim() : '$';
+        const curr = activeAccountData ? activeAccountData.currency.trim() : '$';
+        const kurs = activeAccountData && activeAccountData.kurs ? activeAccountData.kurs : 16000;
         
-        // 2. Normalisasi: Ubah target profit mentah (USC/IDR) balik ke wujud Dollar Standar ($)
-        let targetProfitUSD = reqProfit;
-        if (curr === 'USC') {
-            targetProfitUSD = reqProfit / 100; // Cent ubah ke USD
-        } else if (curr === 'Rp') {
-            const liveKurs = parseFloat(localStorage.getItem('fs_kurs_live'));
-            const currentKurs = !isNaN(liveKurs) ? liveKurs : (activeAccountData.kurs || 16300);
-            targetProfitUSD = reqProfit / currentKurs; // Rupiah ubah ke USD
-        }
+        // Convert ke USD dulu
+        let profitUSD = reqProfit;
+        if (curr === 'Rp') profitUSD = reqProfit / kurs;
+        else if (curr === 'USC') profitUSD = reqProfit / 100;
 
-        // 3. Kalkulasi Lot XAUUSD (Asumsi 1 Lot standard digeser 20 pips = $200 Profit/Loss)
-        // Rumus Asli: Profit = Lot x Pips x $10
-        const asumsiPips = 20; 
-        const dollarPerPipPerLot = 10; 
-        let calcLot = targetProfitUSD / (asumsiPips * dollarPerPipPerLot);
-        
-        // Batas aman minimal lot broker
+        // Hitung target Lot
+        let calcLot = profitUSD / 200; 
+        if (curr === 'USC') calcLot = calcLot * 100;
         if (calcLot < 0.01) calcLot = 0.01;
         
-        // 4. Tembak langsung ke inputan Quick Entry
         document.getElementById('qty').value = calcLot.toFixed(2);
         
-        // 5. Pindah tab otomatis ke Quick Entry
         const tabQE = document.querySelector('.nav-item[onclick*="tab-journal"]');
         if(tabQE) switchTab('tab-journal', tabQE);
         
-        Toast.fire({ icon: 'success', title: `Target di-Sync! Lot Ideal: ${calcLot.toFixed(2)}` });
+        Toast.fire({ icon: 'success', title: `Target Profit & Lot ${calcLot.toFixed(2)} di-Sync!` });
     }
-
-
+        
 // LOGIKA UPLOAD CUSTOM PNL BACKGROUND
     function handlePnlBg(event) {
         const file = event.target.files[0];
@@ -3402,7 +3245,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
-    // ROMBAK ULANG SHARE PNL ALA BINANCE (CUSTOM BACKGROUND & AUTO-TEMA)
+    // ROMBAK ULANG SHARE PNL ALA BINANCE (CUSTOM BACKGROUND)
     function sharePnL(index) {
         const trade = trades[index];
         const isProfit = trade.pnl >= 0;
@@ -3412,65 +3255,52 @@ document.addEventListener('DOMContentLoaded', () => {
         const roi = (((trade.exit - trade.entry) / trade.entry) * 100 * (trade.position === 'LONG' ? 1 : -1) * (trade.qty * 100)).toFixed(2);
         const trName = localStorage.getItem('fs_user_name') || 'M Alfandha Fitrian H';
         
-        // --- DETEKSI TEMA SAAT INI (DARK ATAU LIGHT) ---
-        const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
-        
-        // Variabel warna adaptif
-        const bgFallback = isDark ? '#0B0E14' : '#FFFFFF';
-        const overlayColor = isDark ? 'rgba(11, 14, 20, 0.85)' : 'rgba(255, 255, 255, 0.85)';
-        const borderColor = isDark ? '#27272A' : '#E2E8F0';
-        const textPrim = isDark ? '#FFF' : '#0F172A';
-        const textSec = isDark ? '#9CA3AF' : '#64748B';
-        const gridBorder = isDark ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.1)';
-        const badgeBg = isDark ? 'rgba(255,255,255,0.1)' : 'rgba(14, 165, 233, 0.1)';
-        const textShadow = isDark ? 'rgba(0,0,0,0.5)' : 'rgba(0,0,0,0.1)';
-        
-        // Ambil editan gambar lu, kalau kosong pakai warna solid sesuai tema
+        // Ambil editan gambar lu, kalau kosong pakai warna solid gelap
         const customBg = localStorage.getItem('fs_custom_pnl_bg');
         const bgStyle = customBg 
             ? `background-image: url('${customBg}'); background-size: cover; background-position: center;` 
-            : `background: ${bgFallback};`;
+            : `background: #0B0E14;`;
 
         Swal.fire({
             background: 'transparent', width: '400px', showConfirmButton: false,
             html: `
-            <div id="pnlCardToShare" style="${bgStyle} border-radius: 16px; padding: 24px; font-family: 'Plus Jakarta Sans', sans-serif; position: relative; overflow: hidden; border: 1px solid ${borderColor}; text-align: left; z-index: 1;">
+            <div id="pnlCardToShare" style="${bgStyle} border-radius: 16px; padding: 24px; font-family: 'Plus Jakarta Sans', sans-serif; position: relative; overflow: hidden; border: 1px solid #27272A; text-align: left; z-index: 1;">
                 
-                <!-- Overlay Adaptif (Gelap/Terang) Biar Teks Tetep Kebaca -->
-                <div style="position: absolute; inset: 0; background: ${overlayColor}; z-index: -1;"></div>
+                <!-- Overlay Gelap Biar Teks Tetep Kebaca -->
+                <div style="position: absolute; inset: 0; background: rgba(11, 14, 20, 0.85); z-index: -1;"></div>
                 
                 <!-- Cahaya Gradient Sesuai Profit/Loss -->
                 <div style="position: absolute; top: -50px; right: -50px; width: 150px; height: 150px; background: ${pnlBg}; border-radius: 50%; filter: blur(40px); z-index: -1;"></div>
                 
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
-                    <div style="color: ${textPrim}; font-weight: 900; font-size: 18px; font-style: italic;">FANDSCALPING</div>
-                    <div style="color: ${textSec}; font-size: 12px; font-weight: 700;">${trade.date.split('T')[0]}</div>
+                    <div style="color: #FFF; font-weight: 900; font-size: 18px; font-style: italic;">FANDSCALPING</div>
+                    <div style="color: #9CA3AF; font-size: 12px; font-weight: 700;">${trade.date.split('T')[0]}</div>
                 </div>
 
                 <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 8px;">
                     <span style="background: ${isProfit ? '#10B981' : '#EF4444'}; color: #000; padding: 2px 6px; border-radius: 4px; font-size: 10px; font-weight: 900;">${trade.position}</span>
-                    <span style="color: ${textPrim}; font-weight: 800; font-size: 16px;">${trade.asset}</span>
+                    <span style="color: #FFF; font-weight: 800; font-size: 16px;">${trade.asset}</span>
                 </div>
 
-                <div style="font-family: 'JetBrains Mono', monospace; font-size: 48px; font-weight: 900; color: ${pnlColor}; line-height: 1; margin-bottom: 20px; text-shadow: 0 4px 15px ${textShadow};">
+                <div style="font-family: 'JetBrains Mono', monospace; font-size: 48px; font-weight: 900; color: ${pnlColor}; line-height: 1; margin-bottom: 20px; text-shadow: 0 4px 15px rgba(0,0,0,0.5);">
                     ${pnlSign}${roi}%
                 </div>
 
-                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 20px; border-top: 1px solid ${gridBorder}; padding-top: 16px;">
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 20px; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 16px;">
                     <div>
-                        <div style="color: ${textSec}; font-size: 10px; font-weight: 700; margin-bottom: 4px;">ENTRY PRICE</div>
-                        <div style="color: ${textPrim}; font-family: 'JetBrains Mono', monospace; font-size: 14px; font-weight: 800;">${trade.entry}</div>
+                        <div style="color: #9CA3AF; font-size: 10px; font-weight: 700; margin-bottom: 4px;">ENTRY PRICE</div>
+                        <div style="color: #FFF; font-family: 'JetBrains Mono', monospace; font-size: 14px; font-weight: 800;">${trade.entry}</div>
                     </div>
                     <div>
-                        <div style="color: ${textSec}; font-size: 10px; font-weight: 700; margin-bottom: 4px;">EXIT PRICE</div>
-                        <div style="color: ${textPrim}; font-family: 'JetBrains Mono', monospace; font-size: 14px; font-weight: 800;">${trade.exit}</div>
+                        <div style="color: #9CA3AF; font-size: 10px; font-weight: 700; margin-bottom: 4px;">EXIT PRICE</div>
+                        <div style="color: #FFF; font-family: 'JetBrains Mono', monospace; font-size: 14px; font-weight: 800;">${trade.exit}</div>
                     </div>
                 </div>
 
-                <div style="display: flex; align-items: center; gap: 12px; background: ${badgeBg}; padding: 12px; border-radius: 8px; backdrop-filter: blur(5px);">
+                <div style="display: flex; align-items: center; gap: 12px; background: rgba(255,255,255,0.1); padding: 12px; border-radius: 8px; backdrop-filter: blur(5px);">
                     <div style="width: 32px; height: 32px; background: linear-gradient(135deg, #0EA5E9, #38BDF8); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; color: #FFF; font-size: 12px;">${trName.substring(0,2).toUpperCase()}</div>
                     <div>
-                        <div style="color: ${textPrim}; font-size: 12px; font-weight: 800;">${trName}</div>
+                        <div style="color: #FFF; font-size: 12px; font-weight: 800;">${trName}</div>
                         <div style="color: #0EA5E9; font-size: 10px; font-weight: 700;">Pro Scalper</div>
                     </div>
                 </div>
@@ -3482,7 +3312,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     html2canvas(document.getElementById('pnlCardToShare'), { 
                         backgroundColor: null, // Biar background asli canvas nyesuaiin gambar 
                         scale: 3, 
-                        useCORS: true 
+                        useCORS: true // Buat handle gambar external kalau ada
                     }).then(canvas => {
                         const link = document.createElement('a'); 
                         link.download = `PnL_Custom_${trade.asset}_${trade.date.split('T')[0]}.png`; 
@@ -3493,7 +3323,6 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         });
     }
-
 
     // UPDATE FLIPPER TRACKER METERAN
     function updateFlipperTracker() {
@@ -3542,12 +3371,6 @@ document.addEventListener('DOMContentLoaded', () => {
         const barPct = (currentDay / totalDays) * 100;
         elBar.style.width = `${barPct}%`;
     }
-    // Hook biar Flipper Tracker otomatis update tiap kali lu nambah jurnal baru
-    const originalRenderForFlipper = window.renderApp;
-    window.renderApp = function() {
-        if (originalRenderForFlipper) originalRenderForFlipper();
-        setTimeout(updateFlipperTracker, 200);
-    };
 
    // 5. INJECT WIN-RATE HEATMAP KE TAB PORTFOLIO
     document.addEventListener('DOMContentLoaded', () => {
@@ -3600,240 +3423,6 @@ document.addEventListener('DOMContentLoaded', () => {
             if(heatmapGrid) heatmapGrid.innerHTML = html;
         };
     });
-    // --- KODE WIDGET STREAK ---
-function renderStreakWidget() {
-    const container = document.getElementById('streakDaysContainer');
-    if(!container) return;
-    const daysName = ['Sen', 'Sel', 'Rab', 'Kam', 'Jum'];
-    let html = '';
-    const today = new Date();
-    const dayOfWeek = today.getDay(); // 0 = Minggu, 1 = Senin, dst.
-    
-    // Cari tanggal hari Senin di minggu ini
-    const monday = new Date(today);
-    monday.setDate(today.getDate() - (dayOfWeek === 0 ? 6 : dayOfWeek - 1));
-    monday.setHours(0,0,0,0);
-
-    let currentStreak = 0;
-
-    for(let i=0; i<5; i++) {
-        const targetDate = new Date(monday);
-        targetDate.setDate(monday.getDate() + i);
-
-        // Cek apakah ada trade di tanggal tersebut
-        const hasTrade = trades.some(t => {
-            const tDate = new Date(t.date);
-            return tDate.getDate() === targetDate.getDate() && 
-                   tDate.getMonth() === targetDate.getMonth() && 
-                   tDate.getFullYear() === targetDate.getFullYear();
-        });
-
-        if(hasTrade) currentStreak++;
-
-        const isPast = today >= targetDate;
-        const bg = hasTrade ? 'var(--accent-green)' : (isPast ? 'rgba(239, 68, 68, 0.1)' : 'var(--bg-input)');
-        const color = hasTrade ? '#fff' : (isPast ? 'var(--accent-red)' : 'var(--text-secondary)');
-        const icon = hasTrade ? '🔥' : (isPast ? '✖' : '⏳');
-        const glow = hasTrade ? '0 0 12px rgba(16,185,129,0.5)' : 'none';
-
-        html += `
-        <div style="display: flex; flex-direction: column; align-items: center; gap: 6px;">
-            <div style="width: 36px; height: 36px; border-radius: 10px; background: ${bg}; color: ${color}; display: flex; align-items: center; justify-content: center; font-size: 16px; box-shadow: ${glow}; transition: 0.3s;">
-                ${icon}
-            </div>
-            <span style="font-size: 10px; font-weight: 800; color: var(--text-secondary);">${daysName[i]}</span>
-        </div>`;
-    }
-    container.innerHTML = html;
-    document.getElementById('streakSubtitle').innerHTML = `Lu udah aktif <strong style="color:var(--accent-primary);">${currentStreak} Hari</strong> minggu ini!`;
-}
-
-// Panggil fungsi ini di dalam fungsi renderApp() lu biar otomatis update tiap ada jurnal baru
-const originalRenderApp = window.renderApp;
-window.renderApp = function() {
-    if (originalRenderApp) originalRenderApp();
-    renderStreakWidget();
-};
-// --- KODE VOICE-TO-TEXT ---
-function startVoiceEntry() {
-    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
-    if (!SpeechRecognition) {
-        return Toast.fire({icon: 'error', title: 'Browser lu gak support fitur suara bro! Pake Chrome terbaru.'});
-    }
-
-    const recognition = new SpeechRecognition();
-    recognition.lang = 'id-ID'; // Bahasa Indonesia
-    recognition.start();
-
-    Toast.fire({icon: 'info', title: '🎙️ Mendengarkan... Ngomong sekarang!'});
-
-    recognition.onresult = function(event) {
-        const text = event.results[0][0].transcript.toLowerCase();
-        Toast.fire({icon: 'success', title: 'Terdeteksi: ' + text});
-
-        // 1. Deteksi Arah (Buy/Sell)
-        if(text.includes('buy') || text.includes('long')) {
-            document.getElementById('position').value = 'LONG';
-            document.querySelector('.custom-option[data-val="LONG"]').click();
-        } else if(text.includes('sell') || text.includes('short')) {
-            document.getElementById('position').value = 'SHORT';
-            document.querySelector('.custom-option[data-val="SHORT"]').click();
-        }
-
-        // 2. Deteksi Aset (Emas / BTC)
-        if(text.includes('emas') || text.includes('gold')) {
-            document.getElementById('asset').value = 'XAUUSD';
-        } else if (text.includes('bitcoin') || text.includes('btc')) {
-            document.getElementById('asset').value = 'BTCUSDT';
-        }
-
-        // 3. Deteksi Angka (Entry, Exit, Lot) -> Asumsi urutan ngomong: Entry, Exit, Lot
-        // Contoh ngomong: "Buy emas di 2350 target 2355 lot 0.05"
-        const numbers = text.match(/\d+(\.\d+)?/g);
-        if(numbers && numbers.length >= 3) {
-            document.getElementById('entry').value = numbers[0];
-            document.getElementById('exit').value = numbers[1];
-            
-            // Format lot biar ga berantakan
-            let lotSize = parseFloat(numbers[2]);
-            if(lotSize > 100) lotSize = lotSize / 100; // Jaga-jaga kalau Google ngebaca "0.05" jadi "0 05"
-            document.getElementById('qty').value = lotSize;
-        }
-
-        document.getElementById('notes').value = "Auto-generated by Voice: " + text;
-    };
-}
-
-// --- KODE KOMPARASI PORTOFOLIO MULTI-AKUN ---
-let portfolioChartInstance = null;
-
-function renderPortfolioComparison() {
-    const ctx = document.getElementById('portfolioCompareChart');
-    if(!ctx || accounts.length === 0) return;
-
-    const labels = [];
-    const pnlData = [];
-    const colors = [];
-
-    // Loop semua akun yang ada di memori sistem
-    accounts.forEach(acc => {
-        labels.push(acc.name);
-        
-        // Tarik data trades dari tiap akun di localStorage
-        let accTrades = JSON.parse(localStorage.getItem('fs_jour_v14_' + acc.id)) || [];
-        
-        // Kalkulasi total PnL
-        let totalPnL = accTrades.reduce((sum, t) => sum + t.pnl, 0);
-        pnlData.push(totalPnL);
-        
-        // Tentukan warna (Hijau cuan, Merah loss)
-        colors.push(totalPnL >= 0 ? '#10B981' : '#EF4444');
-    });
-
-    if (portfolioChartInstance) portfolioChartInstance.destroy();
-
-    const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
-
-    portfolioChartInstance = new Chart(ctx.getContext('2d'), {
-        type: 'bar',
-        data: {
-            labels: labels,
-            datasets: [{
-                label: 'Total PnL Akun',
-                data: pnlData,
-                backgroundColor: colors,
-                borderRadius: 8
-            }]
-        },
-        options: {
-            responsive: true, 
-            maintainAspectRatio: false,
-            plugins: { 
-                legend: { display: false },
-                tooltip: { 
-                    backgroundColor: isDark ? '#1A1A1A' : '#FFFFFF',
-                    titleColor: isDark ? '#F3F4F6' : '#0F172A',
-                    bodyColor: isDark ? '#9CA3AF' : '#64748B',
-                    borderColor: isDark ? '#27272A' : '#E2E8F0',
-                    borderWidth: 1,
-                    font: {family: 'Plus Jakarta Sans'}
-                } 
-            },
-            scales: {
-                y: { 
-                    grid: { color: isDark ? '#27272A' : 'rgba(156, 163, 175, 0.1)', borderDash: [5, 5] },
-                    ticks: { color: isDark ? '#9CA3AF' : '#64748B', font: {family: 'JetBrains Mono'} }
-                },
-                x: { 
-                    grid: { display: false },
-                    ticks: { color: isDark ? '#9CA3AF' : '#64748B', font: {family: 'Plus Jakarta Sans', weight: 'bold'} }
-                }
-            }
-        }
-    });
-}
-
-// Hook biar grafik komparasi kerender tiap kali lu buka Tab Portfolio
-const originalSwitchTabForPortfolio = window.switchTab;
-window.switchTab = function(tabId, element) {
-    if (originalSwitchTabForPortfolio) originalSwitchTabForPortfolio(tabId, element);
-    if(tabId === 'tab-portfolio') {
-        setTimeout(renderPortfolioComparison, 200);
-    }
-};
-// ========================================================
-// ULTIMATE UPGRADE JS: SPARKLINES, ODOMETER & AMBIENT GLOW
-// ========================================================
-
-// 1. INJECT FLOATING SPARKLINES
-function initFloatingSparklines() {
-    for (let i = 0; i < 6; i++) {
-        let spark = document.createElement('div');
-        spark.className = 'sparkline-float';
-        spark.style.top = (Math.random() * 80 + 10) + 'vh'; // Random posisi vertikal
-        spark.style.animationDelay = (Math.random() * 5) + 's';
-        spark.style.animationDuration = (8 + Math.random() * 6) + 's';
-        document.body.appendChild(spark);
-    }
-}
-// Jalankan sparklines saat web pertama kali dibuka
-setTimeout(initFloatingSparklines, 1000);
-
-// 2. MODIFIKASI MARKET SESSION BIAR AMBIENT GLOW IKUT BERUBAH
-const originalUpdateMarketSession = window.updateMarketSession;
-window.updateMarketSession = function() {
-    // Panggil fungsi aslinya dulu
-    if (originalUpdateMarketSession) originalUpdateMarketSession();
-    
-    // Ambil warna sesi dari titik lampu (sessionDot)
-    const dotElement = document.getElementById('sessionDot');
-    if (dotElement) {
-        const sessionColor = dotElement.style.backgroundColor;
-        
-        // Tembak warnanya ke ambient glow di latar belakang
-        document.documentElement.style.setProperty('--glow-1', sessionColor.replace('rgb', 'rgba').replace(')', ', 0.15)'));
-        document.documentElement.style.setProperty('--glow-2', sessionColor.replace('rgb', 'rgba').replace(')', ', 0.1)'));
-    }
-};
-
-// 3. MODIFIKASI ANIMASI ANGKA (ROLLING ODOMETER)
-const originalAnimateValue = window.animateValue;
-window.animateValue = function(obj, start, end, duration, symbol = '') {
-    if (!obj) return;
-    
-    // Tambahin class CSS buat efek blur muter
-    obj.classList.add('odometer-rolling');
-    
-    // Hapus class setelah animasi selesai biar bisa dipake lagi nanti
-    setTimeout(() => {
-        obj.classList.remove('odometer-rolling');
-    }, 800);
-
-    // Panggil fungsi hitung angka aslinya
-    if (originalAnimateValue) {
-        originalAnimateValue(obj, start, end, duration, symbol);
-    }
-};          
 </script>
 </body>
 </html>
