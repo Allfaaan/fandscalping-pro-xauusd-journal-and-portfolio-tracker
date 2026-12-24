@@ -705,6 +705,130 @@
             0% { background-position: 0 -100%; }
             100% { background-position: 0 100%; }
         }
+
+/* FIX LAYOUT: LOT CALCULATOR, DREAM BOARD, DAN JURNAL REVIEW */
+html, body {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
+}
+
+.main-wrapper {
+    min-width: 0;
+    width: calc(100% - 280px);
+    max-width: calc(100% - 280px);
+    flex: 1 1 auto;
+}
+
+.content-tab {
+    display: none;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+    overflow-x: hidden;
+}
+
+.content-tab.active {
+    display: block;
+}
+
+.content-tab *,
+.content-tab *::before,
+.content-tab *::after {
+    box-sizing: border-box;
+    min-width: 0;
+}
+
+.content-tab .card {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    overflow: hidden;
+}
+
+.content-tab .grid-2,
+.content-tab .grid-3,
+.content-tab .form-grid {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.content-tab .form-grid {
+    grid-template-columns: repeat(auto-fit, minmax(min(160px, 100%), 1fr));
+}
+
+.content-tab input,
+.content-tab textarea,
+.content-tab select,
+.content-tab button,
+.content-tab .custom-select-wrapper {
+    max-width: 100%;
+}
+
+#tab-assets,
+#tab-review,
+#dreamContentContainer,
+#dreamContentContainer > *,
+#tab-review .card,
+#tab-assets .card {
+    min-width: 0;
+    width: 100%;
+    max-width: 100%;
+}
+
+#dreamContentContainer {
+    overflow-x: hidden;
+}
+
+#tab-review textarea,
+#tab-assets input,
+#tab-assets textarea,
+#tab-assets select {
+    width: 100%;
+    min-width: 0;
+}
+
+#resultLot {
+    display: block;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+}
+
+.compounding-card .compounding-form-grid {
+    grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr));
+}
+
+.compounding-card #compResultArea {
+    max-width: 100%;
+    overflow-x: auto;
+}
+
+.compounding-card .compounding-table {
+    min-width: 620px;
+    border-collapse: collapse;
+}
+
+@media (max-width: 900px) {
+    .main-wrapper {
+        margin-left: 0 !important;
+        width: 100%;
+        max-width: 100%;
+    }
+
+    .content-tab .grid-2,
+    .content-tab .grid-3 {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .card {
+        padding: 18px;
+    }
+}
+
     </style>
     
     <div id="authScreen" style="position: fixed; inset: 0; background: var(--modal-bg); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); z-index: 10000; display: flex; justify-content: center; align-items: center; transition: opacity 0.5s ease;">
@@ -1274,23 +1398,43 @@
                 </div>
             
                 <!-- KALKULATOR COMPOUNDING AGRESIF -->
-                <div class="card" style="margin-top: 24px; border-color: var(--accent-secondary);">
+                <div class="card compounding-card" style="margin-top: 24px; border-color: var(--accent-secondary);">
                     <div class="card-header">
                         <h3 class="card-title">🚀 Aggressive Compounding Plan</h3>
                     </div>
-                    <div class="form-grid" style="grid-template-columns: 1fr 1fr 1fr 1fr;">
-                        <div class="form-group"><label>Modal Awal</label><input type="number" id="compModal" value="10000"></div>
-                        <div class="form-group"><label>Target Harian (%)</label><input type="number" id="compTarget" value="10" step="0.1"></div>
-                        <div class="form-group"><label>Durasi (Hari)</label><input type="number" id="compDays" value="14"></div>
-                        <button class="btn btn-primary" onclick="generateCompounding()" style="margin-top: 12px; padding: 12px;">Hitung Target</button>
+
+                    <div class="form-grid compounding-form-grid">
+                        <div class="form-group">
+                            <label for="compModal">Modal Awal</label>
+                            <input type="number" id="compModal" value="10000" min="0.01" step="any">
+                        </div>
+                        <div class="form-group">
+                            <label for="compTarget">Target Harian (%)</label>
+                            <input type="number" id="compTarget" value="10" min="0.1" step="0.1">
+                        </div>
+                        <div class="form-group">
+                            <label for="compMaxLoss">Batas Loss Harian (%)</label>
+                            <input type="number" id="compMaxLoss" value="3" min="0.1" max="100" step="0.1">
+                        </div>
+                        <div class="form-group">
+                            <label for="compDays">Durasi (Hari)</label>
+                            <input type="number" id="compDays" value="14" min="1" max="365">
+                        </div>
                     </div>
-                    <div id="compResultArea" style="display: none; margin-top: 16px; max-height: 250px; overflow-y: auto; border: 1px solid var(--border-color); border-radius: 8px;">
-                        <table style="width: 100%; font-size: 12px;">
-                           <thead style="position: sticky; top: 0; background: var(--bg-card);">
+
+                    <button type="button" class="btn btn-primary" onclick="generateCompounding()" style="width: 100%; margin-top: 4px; padding: 12px;">
+                        Hitung Target
+                    </button>
+
+                    <div id="compResultArea" style="display: none; margin-top: 16px; max-height: 250px; overflow: auto; border: 1px solid var(--border-color); border-radius: 8px;">
+                        <table class="compounding-table" style="width: 100%; font-size: 12px;">
+                            <thead style="position: sticky; top: 0; background: var(--bg-card);">
                                 <tr>
                                     <th>Hari</th>
                                     <th>Target Saldo</th>
                                     <th>Wajib Profit</th>
+                                    <th>Batas Loss</th>
+                                    <th>Saldo Min. (Stop)</th>
                                     <th>Est. Lot</th>
                                     <th>Aksi</th>
                                 </tr>
@@ -1298,9 +1442,12 @@
                             <tbody id="compTableBody"></tbody>
                         </table>
                     </div>
+                    <p class="compounding-note" style="margin-top: 12px; color: var(--text-secondary); font-size: 12px; line-height: 1.5;">
+                        Catatan: batas loss dihitung dari saldo awal hari tersebut. Hentikan trading ketika batas loss harian tercapai.
+                    </p>
                 </div>
 
-<!-- KALKULATOR LOT SIZE -->
+                <!-- KALKULATOR LOT SIZE -->
                 <div class="card" style="margin-top: 24px;">
                     <div class="card-header">
                         <h3 class="card-title">
@@ -3162,64 +3309,95 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // 3. COMPOUNDING CALCULATOR + AUTO-SYNC QUICK ENTRY
     function generateCompounding() {
-        const modal = parseFloat(document.getElementById('compModal').value);
-        const target = parseFloat(document.getElementById('compTarget').value) / 100;
-        const days = parseInt(document.getElementById('compDays').value);
-        
-        // Cek dulu ini akun IDR, Cent, atau USD murni
-        const curr = activeAccountData ? activeAccountData.currency.trim() : '$';
-        const kurs = activeAccountData && activeAccountData.kurs ? activeAccountData.kurs : 16000;
-        
-        let html = '';
-        let current = modal;
-        
-        localStorage.setItem('fs_flip_modal_' + activeAccountId, modal);
-        localStorage.setItem('fs_flip_target_' + activeAccountId, target);
-        localStorage.setItem('fs_flip_days_' + activeAccountId, days);
-        localStorage.setItem('fs_flip_start_' + activeAccountId, new Date().toISOString());
-        
-        for(let i = 1; i <= days; i++) {
-            let reqProfit = current * target;
-            
-            // 1. Convert Profit ke USD murni biar hitungan Lot XAUUSD nya bener
-            let profitUSD = reqProfit;
-            if (curr === 'Rp') {
-                profitUSD = reqProfit / kurs;
-            } else if (curr === 'USC') {
-                profitUSD = reqProfit / 100; // 100 Cent = 1 USD
-            }
-            
-            // 2. Hitung Lot (Asumsi ngambil target 20 Pips = $200 per Standard Lot)
-            let calcLot = profitUSD / 200; 
-            
-            // 3. Khusus akun Cent, volume lot di MT4/MT5 biasanya dikali 100
-            if (curr === 'USC') {
-                calcLot = calcLot * 100;
-            }
-            
-            // Batas minimal safety
-            if (calcLot < 0.01) calcLot = 0.01;
+    const modal = parseFloat(document.getElementById('compModal').value);
+    const targetPct = parseFloat(document.getElementById('compTarget').value);
+    const lossPct = parseFloat(document.getElementById('compMaxLoss').value);
+    const days = parseInt(document.getElementById('compDays').value, 10);
 
-            current += reqProfit;
-            
-            html += `<tr style="border-bottom: 1px solid var(--border-color);">
-                <td style="padding: 10px;">Hari ${i}</td>
-                <td class="font-mono text-profit" style="padding: 10px;">${current.toLocaleString('en-US', {maximumFractionDigits:2})}</td>
-                <td class="font-mono text-primary" style="padding: 10px;">+${reqProfit.toLocaleString('en-US', {maximumFractionDigits:2})}</td>
-                <td class="font-mono text-secondary" style="padding: 10px; font-weight: 800;">${calcLot.toFixed(2)} Lot</td>
-                <td style="padding: 10px;">
-                    <button onclick="syncToQuickEntry(${reqProfit})" style="background: var(--accent-primary); color: #fff; border: none; padding: 4px 12px; border-radius: 4px; font-size: 10px; font-weight: 800; cursor: pointer;">
+    if (
+        !Number.isFinite(modal) || modal <= 0 ||
+        !Number.isFinite(targetPct) || targetPct <= 0 ||
+        !Number.isFinite(lossPct) || lossPct <= 0 || lossPct > 100 ||
+        !Number.isInteger(days) || days < 1 || days > 365
+    ) {
+        alert('Periksa kembali input Compounding Plan!');
+        return;
+    }
+
+    const target = targetPct / 100;
+    const maxLoss = lossPct / 100;
+
+    const curr = activeAccountData
+        ? activeAccountData.currency.trim()
+        : '$';
+
+    const kurs = activeAccountData && activeAccountData.kurs
+        ? activeAccountData.kurs
+        : 16000;
+
+    let tableHtml = '';
+    let current = modal;
+
+    for (let i = 1; i <= days; i++) {
+        const reqProfit = current * target;
+        const maxLossAmount = current * maxLoss;
+        const minBalance = current - maxLossAmount;
+
+        let profitUSD = reqProfit;
+
+        if (curr === 'Rp') profitUSD = reqProfit / kurs;
+        else if (curr === 'USC') profitUSD = reqProfit / 100;
+
+        let calcLot = profitUSD / 200;
+
+        if (curr === 'USC') calcLot *= 100;
+        if (calcLot < 0.01) calcLot = 0.01;
+
+        const fmt = value =>
+            value.toLocaleString('en-US', {
+                maximumFractionDigits: 2
+            });
+
+        current += reqProfit;
+
+        tableHtml += `
+            <tr style="border-bottom: 1px solid var(--border-color);">
+                <td style="padding:10px;">Hari ${i}</td>
+
+                <td class="font-mono text-profit" style="padding:10px;">
+                    ${fmt(current)}
+                </td>
+
+                <td class="font-mono text-primary" style="padding:10px;">
+                    +${fmt(reqProfit)}
+                </td>
+
+                <td style="padding:10px;color:var(--accent-red);font-weight:800;">
+                    -${fmt(maxLossAmount)} (${lossPct}%)
+                </td>
+
+                <td style="padding:10px;color:var(--accent-red);">
+                    ${fmt(minBalance)}
+                </td>
+
+                <td style="padding:10px;font-weight:800;">
+                    ${calcLot.toFixed(2)} Lot
+                </td>
+
+                <td style="padding:10px;">
+                    <button onclick="syncToQuickEntry(${reqProfit})">
                         ⚡ SYNC
                     </button>
                 </td>
-            </tr>`;
-        }
-        
-        document.getElementById('compTableBody').innerHTML = html;
-        document.getElementById('compResultArea').style.display = 'block';
-        updateFlipperTracker(); 
+            </tr>
+        `;
     }
 
+    document.getElementById('compTableBody').innerHTML = tableHtml;
+    document.getElementById('compResultArea').style.display = 'block';
+
+    updateFlipperTracker();
+}
     // Fungsi Jembatan: Auto Hitung Lot XAUUSD dari Target Profit (Asumsi SL 20 pips)
     function syncToQuickEntry(reqProfit) {
         const curr = activeAccountData ? activeAccountData.currency.trim() : '$';
