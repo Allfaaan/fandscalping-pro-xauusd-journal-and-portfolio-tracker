@@ -706,129 +706,72 @@
             100% { background-position: 0 100%; }
         }
 
-/* FIX LAYOUT: LOT CALCULATOR, DREAM BOARD, DAN JURNAL REVIEW */
+/* FIX KALKULATOR LOT SIZE AGAR TIDAK MELUBER KE DREAM BOARD & JURNAL REVIEW */
 html, body {
-    width: 100%;
     max-width: 100%;
     overflow-x: hidden;
 }
 
-.main-wrapper {
+.main-wrapper,
+.content,
+.content-tab {
     min-width: 0;
-    width: calc(100% - 280px);
-    max-width: calc(100% - 280px);
-    flex: 1 1 auto;
+    max-width: 100%;
+}
+
+.content {
+    overflow-x: clip;
 }
 
 .content-tab {
-    display: none;
     width: 100%;
-    min-width: 0;
-    max-width: 100%;
-    box-sizing: border-box;
-    overflow-x: hidden;
+    overflow-x: clip;
 }
 
-.content-tab.active {
-    display: block;
-}
-
-.content-tab *,
-.content-tab *::before,
-.content-tab *::after {
-    box-sizing: border-box;
-    min-width: 0;
-}
-
-.content-tab .card {
-    width: 100%;
-    min-width: 0;
-    max-width: 100%;
-    overflow: hidden;
-}
-
+.content-tab .card,
 .content-tab .grid-2,
 .content-tab .grid-3,
-.content-tab .form-grid {
-    width: 100%;
-    min-width: 0;
-    max-width: 100%;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-}
-
-.content-tab .form-grid {
-    grid-template-columns: repeat(auto-fit, minmax(min(160px, 100%), 1fr));
-}
-
-.content-tab input,
-.content-tab textarea,
-.content-tab select,
-.content-tab button,
-.content-tab .custom-select-wrapper {
-    max-width: 100%;
-}
-
-#tab-assets,
-#tab-review,
 #dreamContentContainer,
 #dreamContentContainer > *,
-#tab-review .card,
-#tab-assets .card {
+#tab-review .card {
     min-width: 0;
-    width: 100%;
     max-width: 100%;
+}
+
+.grid-2 > *,
+.grid-3 > * {
+    min-width: 0;
 }
 
 #dreamContentContainer {
+    width: 100%;
     overflow-x: hidden;
 }
 
 #tab-review textarea,
+#tab-review input,
 #tab-assets input,
 #tab-assets textarea,
 #tab-assets select {
-    width: 100%;
     min-width: 0;
+    max-width: 100%;
+}
+
+#tab-review .card,
+#tab-assets .card {
+    overflow: hidden;
 }
 
 #resultLot {
-    display: block;
     max-width: 100%;
     overflow-wrap: anywhere;
-    word-break: break-word;
 }
 
-.compounding-card .compounding-form-grid {
-    grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr));
-}
-
-.compounding-card #compResultArea {
-    max-width: 100%;
-    overflow-x: auto;
-}
-
-.compounding-card .compounding-table {
-    min-width: 620px;
-    border-collapse: collapse;
-}
-
-@media (max-width: 900px) {
-    .main-wrapper {
-        margin-left: 0 !important;
-        width: 100%;
-        max-width: 100%;
-    }
-
-    .content-tab .grid-2,
-    .content-tab .grid-3 {
+@media (max-width: 1100px) {
+    .grid-2 {
         grid-template-columns: minmax(0, 1fr);
     }
-
-    .card {
-        padding: 18px;
-    }
 }
-
     </style>
     
     <div id="authScreen" style="position: fixed; inset: 0; background: var(--modal-bg); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); z-index: 10000; display: flex; justify-content: center; align-items: center; transition: opacity 0.5s ease;">
@@ -905,6 +848,9 @@ html, body {
                 <svg class="nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg> New Target
             </a>
             
+            <a class="nav-item" onclick="openMt5ConnectModal()">
+                <svg class="nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v8m-4-4h8M4 5h16v14H4z"></path></svg> Connect MT5 Auto
+            </a>
             <a class="nav-item" onclick="document.getElementById('importCSV').click()">
                 <svg class="nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"></path></svg> Sync MT5 (CSV)
             </a>
@@ -1398,37 +1344,44 @@ html, body {
                 </div>
             
                 <!-- KALKULATOR COMPOUNDING AGRESIF -->
-                <div class="card compounding-card" style="margin-top: 24px; border-color: var(--accent-secondary);">
+                <div class="card" style="margin-top: 24px; border-color: var(--accent-secondary);">
                     <div class="card-header">
                         <h3 class="card-title">🚀 Aggressive Compounding Plan</h3>
                     </div>
+                    <div class="form-grid" style="grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));">
+    <div class="form-group">
+        <label>Modal Awal</label>
+        <input type="number" id="compModal" value="10000" min="0.01" step="any">
+    </div>
 
-                    <div class="form-grid compounding-form-grid">
-                        <div class="form-group">
-                            <label for="compModal">Modal Awal</label>
-                            <input type="number" id="compModal" value="10000" min="0.01" step="any">
-                        </div>
-                        <div class="form-group">
-                            <label for="compTarget">Target Harian (%)</label>
-                            <input type="number" id="compTarget" value="10" min="0.1" step="0.1">
-                        </div>
-                        <div class="form-group">
-                            <label for="compMaxLoss">Batas Loss Harian (%)</label>
-                            <input type="number" id="compMaxLoss" value="3" min="0.1" max="100" step="0.1">
-                        </div>
-                        <div class="form-group">
-                            <label for="compDays">Durasi (Hari)</label>
-                            <input type="number" id="compDays" value="14" min="1" max="365">
-                        </div>
+    <div class="form-group">
+        <label>Target Harian (%)</label>
+        <input type="number" id="compTarget" value="10" min="0.1" step="0.1">
+    </div>
+
+    <div class="form-group">
+        <label>Batas Loss Harian (%)</label>
+        <input type="number" id="compMaxLoss" value="3" min="0.1" max="100" step="0.1">
+    </div>
+
+    <div class="form-group">
+        <label>Durasi (Hari)</label>
+        <input type="number" id="compDays" value="14" min="1" max="365">
+    </div>
+
+    <button class="btn btn-primary" onclick="generateCompounding()"
+        style="margin-top: 12px; padding: 12px;">
+        Hitung Target
+    </button>
+</div>
+                        <div class="form-group"><label>Modal Awal</label><input type="number" id="compModal" value="10000"></div>
+                        <div class="form-group"><label>Target Harian (%)</label><input type="number" id="compTarget" value="10" step="0.1"></div>
+                        <div class="form-group"><label>Durasi (Hari)</label><input type="number" id="compDays" value="14"></div>
+                        <button class="btn btn-primary" onclick="generateCompounding()" style="margin-top: 12px; padding: 12px;">Hitung Target</button>
                     </div>
-
-                    <button type="button" class="btn btn-primary" onclick="generateCompounding()" style="width: 100%; margin-top: 4px; padding: 12px;">
-                        Hitung Target
-                    </button>
-
-                    <div id="compResultArea" style="display: none; margin-top: 16px; max-height: 250px; overflow: auto; border: 1px solid var(--border-color); border-radius: 8px;">
-                        <table class="compounding-table" style="width: 100%; font-size: 12px;">
-                            <thead style="position: sticky; top: 0; background: var(--bg-card);">
+                    <div id="compResultArea" style="display: none; margin-top: 16px; max-height: 250px; overflow-y: auto; border: 1px solid var(--border-color); border-radius: 8px;">
+                        <table style="width: 100%; font-size: 12px;">
+                           <thead style="position: sticky; top: 0; background: var(--bg-card);">
                                 <tr>
                                     <th>Hari</th>
                                     <th>Target Saldo</th>
@@ -1442,12 +1395,9 @@ html, body {
                             <tbody id="compTableBody"></tbody>
                         </table>
                     </div>
-                    <p class="compounding-note" style="margin-top: 12px; color: var(--text-secondary); font-size: 12px; line-height: 1.5;">
-                        Catatan: batas loss dihitung dari saldo awal hari tersebut. Hentikan trading ketika batas loss harian tercapai.
-                    </p>
                 </div>
 
-                <!-- KALKULATOR LOT SIZE -->
+<!-- KALKULATOR LOT SIZE -->
                 <div class="card" style="margin-top: 24px;">
                     <div class="card-header">
                         <h3 class="card-title">
@@ -3613,5 +3563,138 @@ document.addEventListener('DOMContentLoaded', () => {
         };
     });
 </script>
+
+<!-- FANDSCALPING MT5 AUTO SYNC MODAL -->
+<div id="mt5ConnectModal" style="display:none; position:fixed; inset:0; z-index:10050; background:rgba(2,6,23,.78); backdrop-filter:blur(8px); padding:20px; overflow:auto;">
+  <div style="max-width:760px; margin:4vh auto; background:var(--bg-card); color:var(--text-primary); border:1px solid var(--border-color); border-radius:18px; padding:22px; box-shadow:0 24px 80px rgba(0,0,0,.35);">
+    <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:8px;">
+      <div><div style="font-size:19px; font-weight:900;">MT5 Auto Sync</div><div style="font-size:12px; color:var(--text-secondary); margin-top:4px;">Multi-broker • Demo / Real • Read-only</div></div>
+      <button class="btn btn-secondary" type="button" onclick="closeMt5ConnectModal()">Tutup ✕</button>
+    </div>
+    <div style="padding:12px 14px; border-radius:10px; background:rgba(14,165,233,.09); border:1px solid rgba(14,165,233,.25); font-size:12px; line-height:1.6; margin:14px 0;">
+      Token MetaApi disimpan di backend, bukan di aplikasi. Gunakan Investor Password / akses read-only pada halaman konfigurasi MetaApi. Jangan pernah memasukkan password MT5 ke chat.
+    </div>
+    <div style="display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px;">
+      <div class="form-group"><label>URL Backend</label><input id="mt5ApiBase" type="url" placeholder="https://backend-kamu.example.com"></div>
+      <div class="form-group"><label>API Key Aplikasi</label><input id="mt5AppApiKey" type="password" autocomplete="off" placeholder="FANDSCALPING_API_KEY"></div>
+    </div>
+    <div style="display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px;">
+      <div class="form-group"><label>Nama Akun MT5</label><input id="mt5AccountName" type="text" placeholder="Contoh: Exness Real 1"></div>
+      <div class="form-group"><label>Server Broker (persis seperti MT5)</label><input id="mt5BrokerServer" type="text" placeholder="Contoh: Exness-MT5Real"></div>
+    </div>
+    <div class="form-group"><label>Jenis Akun</label><select id="mt5Environment"><option value="demo">Demo</option><option value="real">Real</option></select></div>
+    <div style="display:flex; flex-wrap:wrap; gap:9px; margin:10px 0 18px;">
+      <button class="btn btn-primary" type="button" onclick="createMt5Connection()">Buat Tautan Koneksi</button>
+      <button class="btn btn-secondary" type="button" onclick="loadMt5Accounts()">Refresh Daftar</button>
+      <label style="display:flex; align-items:center; gap:8px; font-size:13px; font-weight:700; padding:8px 10px;"><input id="mt5AutoSyncToggle" type="checkbox" onchange="toggleMt5AutoSync(this.checked)" style="width:auto;"> Auto Sync 30 detik</label>
+    </div>
+    <div id="mt5ConnectStatus" style="font-size:12px; color:var(--text-secondary); margin-bottom:12px;">Belum terhubung ke backend.</div>
+    <div style="font-weight:900; margin:12px 0 8px;">Akun MT5 Terhubung</div>
+    <div id="mt5AccountsList" style="display:grid; gap:9px;"><div style="font-size:12px; color:var(--text-secondary);">Belum ada akun MT5.</div></div>
+    <div style="font-size:11px; color:var(--text-secondary); line-height:1.6; margin-top:16px;">Auto Sync berjalan ketika aplikasi terbuka. Sinkronisasi 24/7 saat APK ditutup memerlukan worker backend always-on. Sinkronisasi awal mungkin memerlukan waktu karena MetaApi mengunduh riwayat akun.</div>
+  </div>
+</div>
+
+
+<script>
+// ===== FANDSCALPING MT5 AUTO SYNC CLIENT =====
+(function(){
+  const $ = id => document.getElementById(id);
+  let mt5Timer = null;
+  let mt5Busy = false;
+  const API_BASE_KEY = 'fs_mt5_api_base';
+  const API_KEY_KEY = 'fs_mt5_api_key_session';
+
+  function mt5Base(){ return (sessionStorage.getItem(API_BASE_KEY) || '').replace(/\/$/, ''); }
+  function mt5Key(){ return sessionStorage.getItem(API_KEY_KEY) || ''; }
+  function setStatus(message, error=false){ const el=$('mt5ConnectStatus'); if(el){el.textContent=message; el.style.color=error?'var(--accent-red)':'var(--text-secondary)';} }
+  async function api(path, options={}){
+    const base=mt5Base(); const key=mt5Key();
+    if(!base || !key) throw new Error('Isi URL Backend dan API Key aplikasi terlebih dahulu.');
+    const response=await fetch(base+path,{...options,headers:{'Content-Type':'application/json','Authorization':'Bearer '+key,...(options.headers||{})}});
+    const data=await response.json().catch(()=>({}));
+    if(!response.ok) throw new Error(data.error || ('HTTP '+response.status));
+    return data;
+  }
+  window.openMt5ConnectModal = function(){
+    if(!activeAccountId){ Toast.fire({icon:'warning',title:'Pilih atau buat profil jurnal terlebih dahulu.'}); return; }
+    $('mt5ConnectModal').style.display='block';
+    $('mt5ApiBase').value=sessionStorage.getItem(API_BASE_KEY)||'';
+    $('mt5AppApiKey').value=sessionStorage.getItem(API_KEY_KEY)||'';
+    loadMt5Accounts();
+  };
+  window.closeMt5ConnectModal = function(){ $('mt5ConnectModal').style.display='none'; };
+  function saveSettings(){
+    sessionStorage.setItem(API_BASE_KEY,$('mt5ApiBase').value.trim().replace(/\/$/,''));
+    sessionStorage.setItem(API_KEY_KEY,$('mt5AppApiKey').value.trim());
+  }
+  window.createMt5Connection = async function(){
+    try{
+      saveSettings();
+      const name=$('mt5AccountName').value.trim(), server=$('mt5BrokerServer').value.trim();
+      if(!name||!server) throw new Error('Nama akun dan server broker wajib diisi.');
+      setStatus('Membuat akun draft di MetaApi...');
+      const configWindow=window.open('about:blank','_blank');
+      const result=await api('/api/mt5/accounts',{method:'POST',body:JSON.stringify({appAccountId:activeAccountId,name,server,environment:$('mt5Environment').value})});
+      setStatus('Akun draft dibuat. Buka halaman konfigurasi MetaApi untuk memasukkan kredensial read-only.');
+      if(result.configurationLink){
+        if(configWindow){ configWindow.opener=null; configWindow.location=result.configurationLink; }
+        else { const statusEl=$('mt5ConnectStatus'); statusEl.innerHTML='Akun draft dibuat. <a href="'+escapeMt5(result.configurationLink)+'" target="_blank" rel="noopener" style="color:var(--accent-primary);text-decoration:underline">Buka halaman konfigurasi MetaApi</a> (izinkan popup jika diperlukan).'; }
+      } else if(configWindow) configWindow.close();
+      await loadMt5Accounts();
+      Toast.fire({icon:'success',title:'Tautan konfigurasi MT5 dibuat'});
+    }catch(e){setStatus(e.message,true);Toast.fire({icon:'error',title:e.message});}
+  };
+  window.loadMt5Accounts = async function(){
+    try{
+      saveSettings();
+      const result=await api('/api/mt5/accounts?appAccountId='+encodeURIComponent(activeAccountId));
+      const host=$('mt5AccountsList');
+      if(!result.accounts?.length){host.innerHTML='<div style="font-size:12px;color:var(--text-secondary)">Belum ada akun MT5. Buat tautan koneksi di atas.</div>';return;}
+      host.innerHTML=result.accounts.map(a=>`<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;padding:12px;border:1px solid var(--border-color);border-radius:11px;background:var(--bg-input)"><div style="min-width:0"><div style="font-weight:800">${escapeMt5(a.name)} <span style="font-size:10px;padding:3px 6px;border-radius:6px;background:${a.environment==='real'?'rgba(239,68,68,.12)':'rgba(14,165,233,.12)'}">${a.environment.toUpperCase()}</span></div><div style="font-size:11px;color:var(--text-secondary);margin-top:3px">${escapeMt5(a.brokerServer)} • ${escapeMt5(a.status||'PENDING')}</div><div style="font-size:10px;color:var(--text-secondary)">Sync: ${a.lastSyncAt?new Date(a.lastSyncAt).toLocaleString('id-ID'):'Belum pernah'}</div></div><div style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn btn-primary" style="padding:8px 10px;font-size:11px" onclick="syncMt5Account('${a.id}')">Sync</button><button class="btn btn-secondary" style="padding:8px 10px;font-size:11px" onclick="removeMt5Account('${a.id}')">Hapus</button></div></div>`).join('');
+      setStatus('Backend terhubung. '+result.accounts.length+' akun MT5 terdaftar.');
+    }catch(e){setStatus(e.message,true);}
+  };
+  function escapeMt5(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+  window.syncMt5Account = async function(id){
+    if(mt5Busy) return; mt5Busy=true;
+    try{
+      saveSettings(); setStatus('Mengambil riwayat transaksi MT5...');
+      const result=await api('/api/mt5/accounts/'+encodeURIComponent(id)+'/sync',{method:'POST',body:JSON.stringify({appAccountId:activeAccountId})});
+      const incoming=Array.isArray(result.trades)?result.trades:[];
+      const existingIds=new Set((trades||[]).map(t=>t.id).filter(Boolean));
+      let added=0;
+      incoming.forEach(t=>{ if(t.id&&!existingIds.has(t.id)){trades.push(t);existingIds.add(t.id);added++;} });
+      localStorage.setItem('fs_jour_v14_'+activeAccountId,JSON.stringify(trades));
+      renderApp();
+      setStatus(`Sinkronisasi selesai. ${added} transaksi baru ditambahkan; total data MT5 ${incoming.length}. Status: ${result.connected?'Connected':'Checking'}.`);
+      Toast.fire({icon:'success',title:`MT5 Sync: ${added} transaksi baru`});
+      await loadMt5Accounts();
+    }catch(e){setStatus(e.message,true);Toast.fire({icon:'error',title:'MT5 Sync gagal'});}
+    finally{mt5Busy=false;}
+  };
+  window.removeMt5Account = async function(id){
+    const confirm=await Swal.fire({icon:'warning',title:'Putuskan akun MT5?',text:'Akun akan di-undeploy dan koneksi dihapus dari bridge. Data jurnal yang sudah tersimpan tidak dihapus.',showCancelButton:true,confirmButtonText:'Hapus koneksi',cancelButtonText:'Batal'});
+    if(!confirm.isConfirmed)return;
+    try{saveSettings();await api('/api/mt5/accounts/'+encodeURIComponent(id),{method:'DELETE',body:JSON.stringify({appAccountId:activeAccountId})});await loadMt5Accounts();Toast.fire({icon:'success',title:'Koneksi MT5 dihapus'});}catch(e){setStatus(e.message,true);}
+  };
+  window.toggleMt5AutoSync = function(enabled){
+    if(mt5Timer){clearInterval(mt5Timer);mt5Timer=null;}
+    if(enabled){
+      loadMt5Accounts().then(async()=>{
+        const result=await api('/api/mt5/accounts?appAccountId='+encodeURIComponent(activeAccountId));
+        for(const account of (result.accounts||[])) await syncMt5Account(account.id);
+      }).catch(e=>setStatus(e.message,true));
+      mt5Timer=setInterval(async()=>{
+        if(document.hidden||mt5Busy||!activeAccountId)return;
+        try{const result=await api('/api/mt5/accounts?appAccountId='+encodeURIComponent(activeAccountId));for(const account of (result.accounts||[])) await syncMt5Account(account.id);}catch(e){setStatus(e.message,true);}
+      },30000);
+      setStatus('Auto Sync aktif: pemeriksaan setiap 30 detik selama aplikasi terbuka.');
+    }else{setStatus('Auto Sync dinonaktifkan.');}
+  };
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden && $('mt5AutoSyncToggle')?.checked && !mt5Busy){loadMt5Accounts();}});
+})();
+</script>
+
 </body>
 </html>
